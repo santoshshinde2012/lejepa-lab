@@ -28,6 +28,52 @@ Measured on an Apple M5 Max (18 cores, 36 GB RAM) on the Apple GPU (MPS), Python
 | Masking (`05_context_masking_ratio.json`) | Probe accuracy by masked share | 0.25: 0.9698; 0.5: 0.9622; 0.625: 0.9547; 0.75: 0.9647; 0.875: 0.9496 |
 | Rollout (`06_latent_rollout.json`) | Position R^2 after 1 -> 8 rollout steps, clutter level 1.5 | LeJEPA latent 0.9584 -> 0.8598; pixel-space 0.8931 -> 0.5600 |
 
+## Measured Result Snapshots
+
+All charts below were drawn by `python -m poc figures` from the saved measurements in `results/*.json`.
+
+### The machine behind the measurements
+
+![CPU vs Apple GPU timing and recorded machine and library versions](figures/machine.png)
+
+*For 60 training steps of the small LeJEPA model, the CPU takes 3.42 s and the Apple GPU 0.46 s; versions are recorded in `results/00_machine.json`.*
+
+### Collapse and SIGReg by hand
+
+![Collapsed, anisotropic and isotropic clouds with their SIGReg scores](figures/by_hand_sigreg.png)
+
+*SIGReg scores the collapsed cloud at 209.29, the anisotropic cloud at 99.71 and the isotropic cloud at 0.93.*
+
+### Collapse and stabilization on digits
+
+![Probe accuracy, embedding std, effective rank and Epps-Pulley statistic for four JEPA variants](figures/collapse_vs_sigreg.png)
+
+*Naive JEPA collapses (probe accuracy 0.0831, near chance 0.1); I-JEPA with an EMA target reaches 0.9144, JEPA + VICReg 0.9798 and LeJEPA 0.9622.*
+
+### Pixel vs. latent prediction under clutter
+
+![Object position readout against clutter level for pixel reconstruction and LeJEPA](figures/pixel_vs_latent_distractors.png)
+
+*As clutter grows from 0 to 1.5, the pixel reconstruction readout falls from 0.9999 to 0.1513, while LeJEPA stays at 0.9795 or above.*
+
+### SIGReg lambda and slices
+
+![Probe accuracy, effective rank and Epps-Pulley statistic against lambda and number of slices](figures/sigreg_lambda_and_slices.png)
+
+*With lambda 0 the model collapses (probe accuracy 0.0831); from lambda 0.05 to 1.0 probe accuracy stays between 0.9572 and 0.9622.*
+
+### Masking ratio
+
+![Probe accuracy, effective rank and Epps-Pulley statistic against masking ratio](figures/context_masking_ratio.png)
+
+*Across masked shares from 25% to 87.5%, probe accuracy stays between 0.9496 and 0.9698.*
+
+### Latent rollout
+
+![Position readout R² over rollout steps for latent and pixel world models](figures/latent_rollout.png)
+
+*Over 8 rollout steps at clutter 1.5, the LeJEPA latent readout goes from 0.9584 to 0.8598, while the pixel-space readout goes from 0.8931 to 0.5600.*
+
 ## Architecture and SOLID Design
 
 | Module | Responsibility |
@@ -102,6 +148,7 @@ lejepa-lab/
 │   ├── figures.py
 │   ├── results.py
 │   └── __main__.py       # python -m poc
+├── figures/              # measured result charts (PNG)
 ├── results/              # measured outputs (JSON)
 ├── tests/
 ├── pyproject.toml
