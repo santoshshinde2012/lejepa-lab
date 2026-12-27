@@ -1,0 +1,61 @@
+{
+  "steps": 400,
+  "lam": 0.05,
+  "rows": [
+    {
+      "mask_ratio": 0.25,
+      "masked_patches": 4,
+      "visible_patches": 12,
+      "probe_accuracy": 0.9698,
+      "effective_rank": 16.5216,
+      "std_min": 0.6628,
+      "std_mean": 0.9627,
+      "std_max": 1.1775,
+      "epps_pulley": 12.3179
+    },
+    {
+      "mask_ratio": 0.5,
+      "masked_patches": 8,
+      "visible_patches": 8,
+      "probe_accuracy": 0.9622,
+      "effective_rank": 16.8381,
+      "std_min": 0.6388,
+      "std_mean": 0.918,
+      "std_max": 1.1854,
+      "epps_pulley": 14.3009
+    },
+    {
+      "mask_ratio": 0.625,
+      "masked_patches": 10,
+      "visible_patches": 6,
+      "probe_accuracy": 0.9547,
+      "effective_rank": 17.2117,
+      "std_min": 0.6226,
+      "std_mean": 0.8812,
+      "std_max": 1.1681,
+      "epps_pulley": 15.9017
+    },
+    {
+      "mask_ratio": 0.75,
+      "masked_patches": 12,
+      "visible_patches": 4,
+      "probe_accuracy": 0.9647,
+      "effective_rank": 18.2644,
+      "std_min": 0.5167,
+      "std_mean": 0.8316,
+      "std_max": 1.1683,
+      "epps_pulley": 18.6649
+    },
+    {
+      "mask_ratio": 0.875,
+      "masked_patches": 14,
+      "visible_patches": 2,
+      "probe_accuracy": 0.9496,
+      "effective_rank": 20.5949,
+      "std_min": 0.5085,
+      "std_mean": 0.7849,
+      "std_max": 0.9914,
+      "epps_pulley": 15.7564
+    }
+  ]
+}

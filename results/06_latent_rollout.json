@@ -1,0 +1,92 @@
+{
+  "level": 1.5,
+  "horizons": [
+    1,
+    2,
+    4,
+    6,
+    8
+  ],
+  "n_rollout": 500,
+  "steps": 500,
+  "models": [
+    {
+      "kind": "lejepa",
+      "model": "LeJEPA latent world model",
+      "probe_r2_on_real_frames": 0.9795,
+      "rows": [
+        {
+          "horizon": 1,
+          "position_r2": 0.9584
+        },
+        {
+          "horizon": 2,
+          "position_r2": 0.9407
+        },
+        {
+          "horizon": 3,
+          "position_r2": 0.922
+        },
+        {
+          "horizon": 4,
+          "position_r2": 0.9072
+        },
+        {
+          "horizon": 5,
+          "position_r2": 0.8919
+        },
+        {
+          "horizon": 6,
+          "position_r2": 0.8802
+        },
+        {
+          "horizon": 7,
+          "position_r2": 0.8676
+        },
+        {
+          "horizon": 8,
+          "position_r2": 0.8598
+        }
+      ]
+    },
+    {
+      "kind": "pixel",
+      "model": "Pixel-space world model",
+      "probe_r2_on_real_frames": 0.9683,
+      "rows": [
+        {
+          "horizon": 1,
+          "position_r2": 0.8931
+        },
+        {
+          "horizon": 2,
+          "position_r2": 0.8164
+        },
+        {
+          "horizon": 3,
+          "position_r2": 0.7421
+        },
+        {
+          "horizon": 4,
+          "position_r2": 0.6858
+        },
+        {
+          "horizon": 5,
+          "position_r2": 0.6412
+        },
+        {
+          "horizon": 6,
+          "position_r2": 0.6014
+        },
+        {
+          "horizon": 7,
+          "position_r2": 0.5759
+        },
+        {
+          "horizon": 8,
+          "position_r2": 0.56
+        }
+      ]
+    }
+  ]
+}

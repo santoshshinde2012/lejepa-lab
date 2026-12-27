@@ -1,0 +1,99 @@
+{
+  "steps": 400,
+  "slice_lambda": 0.05,
+  "lambda_slices": 64,
+  "lambda_rows": [
+    {
+      "lam": 0.0,
+      "probe_accuracy": 0.0831,
+      "effective_rank": 28.3575,
+      "std_min": 0.0004,
+      "std_mean": 0.0005,
+      "std_max": 0.0006,
+      "epps_pulley": 162.7484
+    },
+    {
+      "lam": 0.01,
+      "probe_accuracy": 0.864,
+      "effective_rank": 8.3141,
+      "std_min": 0.3322,
+      "std_mean": 0.8104,
+      "std_max": 1.1867,
+      "epps_pulley": 30.7297
+    },
+    {
+      "lam": 0.05,
+      "probe_accuracy": 0.9622,
+      "effective_rank": 16.8381,
+      "std_min": 0.6388,
+      "std_mean": 0.918,
+      "std_max": 1.1854,
+      "epps_pulley": 14.3009
+    },
+    {
+      "lam": 0.2,
+      "probe_accuracy": 0.9597,
+      "effective_rank": 20.2995,
+      "std_min": 0.7687,
+      "std_mean": 0.9765,
+      "std_max": 1.1504,
+      "epps_pulley": 9.3352
+    },
+    {
+      "lam": 0.5,
+      "probe_accuracy": 0.9572,
+      "effective_rank": 20.8635,
+      "std_min": 0.8114,
+      "std_mean": 1.0123,
+      "std_max": 1.2705,
+      "epps_pulley": 8.605
+    },
+    {
+      "lam": 1.0,
+      "probe_accuracy": 0.9572,
+      "effective_rank": 20.9547,
+      "std_min": 0.8499,
+      "std_mean": 1.0427,
+      "std_max": 1.3431,
+      "epps_pulley": 8.6166
+    }
+  ],
+  "slice_rows": [
+    {
+      "slices": 4,
+      "probe_accuracy": 0.9395,
+      "effective_rank": 14.3024,
+      "std_min": 0.3264,
+      "std_mean": 0.7735,
+      "std_max": 1.2273,
+      "epps_pulley": 25.2848
+    },
+    {
+      "slices": 16,
+      "probe_accuracy": 0.9597,
+      "effective_rank": 15.9309,
+      "std_min": 0.6296,
+      "std_mean": 0.8876,
+      "std_max": 1.4595,
+      "epps_pulley": 17.862
+    },
+    {
+      "slices": 64,
+      "probe_accuracy": 0.9622,
+      "effective_rank": 16.8381,
+      "std_min": 0.6388,
+      "std_mean": 0.918,
+      "std_max": 1.1854,
+      "epps_pulley": 14.3009
+    },
+    {
+      "slices": 256,
+      "probe_accuracy": 0.9471,
+      "effective_rank": 17.1133,
+      "std_min": 0.6209,
+      "std_mean": 0.9055,
+      "std_max": 1.2247,
+      "epps_pulley": 13.2976
+    }
+  ]
+}

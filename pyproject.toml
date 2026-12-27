@@ -1,0 +1,46 @@
+[project]
+name = "lejepa-world-models"
+version = "1.0.0"
+description = "Local proof of concept and benchmarks for LeJEPA World Models and SIGReg"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.2",
+    "numpy",
+    "matplotlib",
+    "psutil",
+    "scikit-learn",
+    "scipy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["poc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Greek letters and minus signs in chart labels
+
+[tool.mypy]
+python_version = "3.12"
+files = ["poc", "examples", "tests"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "psutil.*", "sklearn.*", "scipy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

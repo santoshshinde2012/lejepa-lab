@@ -1,0 +1,50 @@
+{
+  "steps": 400,
+  "mask_ratio": 0.5,
+  "lam": 0.05,
+  "n_train": 1400,
+  "n_test": 397,
+  "chance_accuracy": 0.1,
+  "rows": [
+    {
+      "kind": "naive",
+      "model": "Naive JEPA (no EMA, no regularizer)",
+      "probe_accuracy": 0.0831,
+      "effective_rank": 28.3575,
+      "std_min": 0.0004,
+      "std_mean": 0.0005,
+      "std_max": 0.0006,
+      "epps_pulley": 162.7484
+    },
+    {
+      "kind": "ema",
+      "model": "I-JEPA (stop-gradient + EMA target)",
+      "probe_accuracy": 0.9144,
+      "effective_rank": 11.2272,
+      "std_min": 0.1288,
+      "std_mean": 0.3366,
+      "std_max": 0.7883,
+      "epps_pulley": 166.2046
+    },
+    {
+      "kind": "vicreg",
+      "model": "JEPA + VICReg",
+      "probe_accuracy": 0.9798,
+      "effective_rank": 26.46,
+      "std_min": 0.4386,
+      "std_mean": 0.5595,
+      "std_max": 0.891,
+      "epps_pulley": 69.2165
+    },
+    {
+      "kind": "lejepa",
+      "model": "LeJEPA (SIGReg, no EMA)",
+      "probe_accuracy": 0.9622,
+      "effective_rank": 16.8381,
+      "std_min": 0.6388,
+      "std_mean": 0.918,
+      "std_max": 1.1854,
+      "epps_pulley": 14.3009
+    }
+  ]
+}
